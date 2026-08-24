@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnowledgeDesk — RAG Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">K</div><div><strong>KnowledgeDesk</strong><span>Local RAG Assistant</span></div></div>
+  <div class="knowledge-head"><p class="label">KNOWLEDGE BASE</p><label class="upload-btn" for="fileInput">+ Upload</label></div>
+  <input id="fileInput" type="file" accept=".pdf,.txt,.md" hidden>
+  <div id="uploadState" class="upload-state">PDF · TXT · Markdown</div>
+  <div id="documents" class="documents"></div>
+  <div class="stack">
+    <div><span>Retrieval</span><b>Vector Search</b></div>
+    <div><span>Embeddings</span><b>Ollama</b></div>
+    <div><span>LLM</span><b>Qwen</b></div>
+  </div>
+</aside>
+<main class="workspace">
+  <header><div><p class="eyebrow">RETRIEVAL-AUGMENTED GENERATION</p><h1>Ask your knowledge base.</h1><p class="sub">Upload a document, index it locally, and ask grounded questions.</p></div><div id="apiStatus" class="status">Checking API</div></header>
+  <div class="suggestions">
+    <button data-prompt="What is the refund policy?">Refund policy</button>
+    <button data-prompt="How long does support take to respond?">Support response</button>
+    <button data-prompt="ما هي سياسة الاسترجاع؟">سياسة الاسترجاع</button>
+  </div>
+  <section id="chat" class="chat">
+    <div class="message assistant"><div class="avatar">KD</div><div><small>KnowledgeDesk</small><div class="bubble">Upload or select a document, then ask a question.</div></div></div>
+  </section>
+  <form id="chatForm"><input id="question" placeholder="Ask about the knowledge base..." autocomplete="off" required><button type="submit">Ask</button></form>
+</main>
+<aside class="sources-panel"><p class="eyebrow">RETRIEVAL</p><h2>Sources</h2><div id="sources" class="empty">Sources used for the latest answer will appear here.</div></aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
